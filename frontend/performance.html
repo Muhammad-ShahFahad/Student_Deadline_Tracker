@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Performance — Daymark</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="performance.css" />
+    <script src="config.js" defer></script>
+    <script src="profile-menu.js" defer></script>
+    <script src="performance.js" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="app.html" aria-label="Daymark dashboard">
+                <span class="brand-mark">d</span>
+                <span>daymark</span>
+            </a>
+
+            <p class="sidebar-label">YOUR SPACE</p>
+            <a class="nav-item" href="app.html"><span>▦</span> Dashboard</a>
+            <a class="nav-item" href="courses.html"><span>◫</span> Courses</a>
+            <a class="nav-item active" href="performance.html" aria-current="page">
+                <span>↗</span> Performance
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    Small steps add up.<br />
+                    <strong>Keep going.</strong>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    Workspace
+                    <span class="breadcrumb-separator">/</span>
+                    Performance
+                </div>
+                <div id="profile-menu" class="profile-menu">
+                    <button id="profile-menu-button" class="avatar profile-menu-button" type="button"
+                        aria-label="Open account menu" aria-controls="profile-dropdown" aria-expanded="false">
+                        <span id="user-initial">·</span>
+                    </button>
+
+                    <div id="profile-dropdown" class="profile-dropdown">
+                        <span id="menu-user-name" class="profile-dropdown-name">Student</span>
+                        <button class="profile-logout" type="button">Log out</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="performance-content">
+                <section class="performance-intro">
+                    <p class="eyebrow">YOUR PROGRESS</p>
+                    <h1>See how you’re <span>doing.</span></h1>
+                    <p>Your averages are based on assessments with marks entered.</p>
+                </section>
+
+                <div id="page-message" class="page-message" role="status" aria-live="polite">
+                    Loading your performance…
+                </div>
+
+                <section class="performance-metrics" aria-label="Performance overview">
+                    <article class="metric-card">
+                        <span class="metric-label">OVERALL AVERAGE</span>
+                        <strong id="overall-average" class="metric-value">—</strong>
+                        <span class="metric-caption">Across graded assessments</span>
+                    </article>
+
+                    <article class="metric-card">
+                        <span class="metric-label">GRADED ASSESSMENTS</span>
+                        <strong id="graded-count" class="metric-value">0</strong>
+                        <span class="metric-caption">Scores entered so far</span>
+                    </article>
+
+                    <article class="metric-card">
+                        <span class="metric-label">COURSES</span>
+                        <strong id="course-count" class="metric-value">0</strong>
+                        <span class="metric-caption">In your course list</span>
+                    </article>
+                </section>
+
+                <section class="panel graph-panel" aria-labelledby="graph-heading">
+                    <div class="graph-heading">
+                        <div>
+                            <p class="eyebrow">COURSE COMPARISON</p>
+                            <h2 id="graph-heading">Average by course</h2>
+                        </div>
+                        <span class="graph-key"><i></i> Graded average</span>
+                    </div>
+
+                    <div id="graph-empty" class="graph-empty" hidden>
+                        Add marks for your assessments to see your graph.
+                    </div>
+
+                    <div id="chart-scroll" class="chart-scroll">
+                        <canvas id="performance-chart" role="img"
+                            aria-label="Bar chart showing the average percentage for each course"></canvas>
+                    </div>
+                </section>
+
+                <section class="panel results-panel" aria-labelledby="results-heading">
+                    <div class="results-heading">
+                        <div>
+                            <p class="eyebrow">SUBJECT BREAKDOWN</p>
+                            <h2 id="results-heading">Your courses</h2>
+                        </div>
+                    </div>
+                    <div id="subject-results" class="subject-results"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

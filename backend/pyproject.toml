@@ -1,0 +1,17 @@
+[project]
+name = "student-deadline-tracker-backend"
+version = "0.1.0"
+description = "Backend API for the Student Deadline and Performance Tracker"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]",
+    "uvicorn[standard]",
+    "sqlalchemy",
+    "psycopg[binary]",
+    "pwdlib[argon2]",
+    "pyjwt",
+    "pydantic-settings",
+    "alembic>=1.20.1",
+    "redis>=8.2.0",
+    "google-auth[requests]>=2.63.5",
+]

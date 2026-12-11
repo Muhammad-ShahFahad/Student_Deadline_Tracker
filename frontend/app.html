@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <title>Your study space — Daymark</title>
+    <link rel="stylesheet" href="app.css" />
+    <script src="config.js" defer></script>
+    <script src="profile-menu.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="app.html" aria-label="Daymark dashboard">
+                <span class="brand-mark" aria-hidden="true">d</span>
+                <span>daymark</span>
+            </a>
+
+            <p class="sidebar-label">YOUR SPACE</p>
+
+            <a class="nav-item active" href="app.html" aria-current="page">
+                <span aria-hidden="true">▦</span>
+                Dashboard
+            </a>
+            <a class="nav-item" href="courses.html">
+                <span aria-hidden="true">◫</span>
+                Courses
+            </a>
+            <a class="nav-item" href="performance.html">
+                <span aria-hidden="true">↗</span>
+                Performance
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    Small steps add up.<br />
+                    <strong>Keep going.</strong>
+                </div>
+
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    Workspace
+                    <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                    Dashboard
+                </div>
+                <div id="profile-menu" class="profile-menu">
+                    <button id="profile-menu-button" class="avatar profile-menu-button" type="button"
+                        aria-label="Open account menu" aria-controls="profile-dropdown" aria-expanded="false">
+                        <span id="user-initial">·</span>
+                    </button>
+
+                    <div id="profile-dropdown" class="profile-dropdown">
+                        <span id="menu-user-name" class="profile-dropdown-name">Student</span>
+                        <button class="profile-logout" type="button">
+                            Log out
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <section class="welcome-card" aria-labelledby="welcome-heading">
+                    <p class="eyebrow">YOUR STUDY SPACE</p>
+
+                    <h1 id="welcome-heading">
+                        Welcome, <span id="user-name">student</span>.
+                    </h1>
+
+                    <p>Your account is connected. This is the start of your dashboard.</p>
+
+                    <div class="welcome-art" aria-hidden="true">
+                        <div class="art-glow"></div>
+
+                        <div class="mini-calendar">
+                            <div class="calendar-top">
+                                <span class="calendar-dot"></span>
+                                <span class="calendar-dot"></span>
+                                <span class="calendar-dot"></span>
+                                <span class="calendar-date">THIS WEEK</span>
+                            </div>
+
+                            <div class="calendar-heading">A little progress</div>
+
+                            <div class="calendar-task">
+                                <span class="task-check"></span>
+                                <span class="task-line line-long"></span>
+                            </div>
+
+                            <div class="calendar-task">
+                                <span class="task-check done">✓</span>
+                                <span class="task-line line-medium"></span>
+                            </div>
+
+                            <div class="calendar-task">
+                                <span class="task-check"></span>
+                                <span class="task-line line-short"></span>
+                            </div>
+                        </div>
+
+                        <div class="art-note">
+                            <span class="note-star">✦</span>
+                            <span>One step<br />at a time</span>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="page-message" class="page-message" role="status" aria-live="polite">
+                    Loading your account…
+                </div>
+
+                <section class="deadlines-panel" aria-labelledby="deadlines-heading">
+                    <div class="deadlines-heading">
+                        <div>
+                            <p class="eyebrow">YOUR WORKLOAD</p>
+                            <h2 id="deadlines-heading">Assignments, exams, and quizzes</h2>
+                        </div>
+                        <span id="deadline-count" class="deadline-count">0 items</span>
+                    </div>
+
+                    <form id="deadline-form" class="deadline-form">
+                        <div class="field">
+                            <label for="deadline-title">Title</label>
+                            <input id="deadline-title" name="title" type="text" maxlength="150"
+                                placeholder="e.g. Biology lab report" required />
+                        </div>
+
+                        <div class="field">
+                            <label for="deadline-course">Course</label>
+                            <input id="deadline-course" name="course" type="text" maxlength="100"
+                                placeholder="e.g. Biology" />
+                        </div>
+
+                        <div class="field">
+                            <label for="deadline-date">Due date</label>
+                            <input id="deadline-date" name="due_date" type="date" required />
+                        </div>
+
+                        <div class="field">
+                            <label for="deadline-kind">Type</label>
+                            <select id="deadline-kind" name="kind">
+                                <option value="assignment">Assignment</option>
+                                <option value="exam">Exam</option>
+                                <option value="quiz">Quiz</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="deadline-priority">Priority</label>
+                            <select id="deadline-priority" name="priority">
+                                <option value="normal">Normal</option>
+                                <option value="high">High</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+
+                        <button class="add-deadline-button" type="submit">
+                            Add deadline <span aria-hidden="true">＋</span>
+                        </button>
+                    </form>
+
+                    <div id="deadlines-list" class="deadlines-list" aria-live="polite">
+                        Loading deadlines…
+                    </div>
+                </section>
+
+                <section class="panel" aria-labelledby="profile-heading">
+                    <p class="eyebrow">ACCOUNT</p>
+                    <h2 id="profile-heading">Your profile</h2>
+
+                    <dl class="profile-details">
+                        <div>
+                            <dt>Name</dt>
+                            <dd id="profile-name">—</dd>
+                        </div>
+                        <div>
+                            <dt>Email</dt>
+                            <dd id="profile-email">—</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="next-card" aria-labelledby="tools-heading">
+                    <span class="next-icon" aria-hidden="true">✦</span>
+                    <div>
+                        <h2 id="tools-heading">Your study tools are coming next</h2>
+                        <p>We’ll add courses and progress tracking to this page.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-heading">
+        <form id="edit-form" class="edit-form">
+            <p class="eyebrow">UPDATE YOUR PLAN</p>
+            <h2 id="edit-heading">Edit deadline</h2>
+
+            <div class="field">
+                <label for="edit-title">Title</label>
+                <input id="edit-title" name="title" type="text" maxlength="150" required />
+            </div>
+
+            <div class="field">
+                <label for="edit-course">Course</label>
+                <input id="edit-course" name="course" type="text" maxlength="100" />
+            </div>
+
+            <div class="field">
+                <label for="edit-date">Due date</label>
+                <input id="edit-date" name="due_date" type="date" required />
+            </div>
+
+            <div class="edit-select-row">
+                <div class="field">
+                    <label for="edit-kind">Type</label>
+                    <select id="edit-kind" name="kind">
+                        <option value="assignment">Assignment</option>
+                        <option value="exam">Exam</option>
+                        <option value="quiz">Quiz</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="edit-priority">Priority</label>
+                    <select id="edit-priority" name="priority">
+                        <option value="normal">Normal</option>
+                        <option value="high">High</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="edit-actions">
+                <button id="cancel-edit" class="cancel-button" type="button">
+                    Cancel
+                </button>
+                <button class="confirm-edit-button" type="submit">Save changes</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="delete-dialog" class="delete-dialog" aria-labelledby="delete-dialog-title"
+        aria-describedby="delete-dialog-description">
+        <div class="delete-dialog-content">
+            <span class="delete-dialog-icon" aria-hidden="true">!</span>
+            <p class="eyebrow">CONFIRM DELETE</p>
+            <h2 id="delete-dialog-title">Are you sure you want to delete this?</h2>
+            <p id="delete-dialog-description" class="delete-dialog-description">
+                This deadline will be removed from your list.
+            </p>
+            <p class="delete-countdown">
+                Choose an option within
+                <strong><span id="delete-countdown">10</span>s</strong>
+            </p>
+
+            <div class="delete-dialog-actions">
+                <button id="cancel-delete" class="cancel-button" type="button">
+                    Cancel
+                </button>
+                <button id="confirm-delete" class="confirm-delete-button" type="button">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </dialog>
+</body>
+
+</html>

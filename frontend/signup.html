@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Create your Daymark student planner account." />
+    <title>Create your account — Daymark</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="auth.css" />
+    <script src="config.js"></script>
+    <script src="google-auth.js" defer></script>
+    <script src="signup.js" defer></script>
+</head>
+
+<body>
+    <main class="auth-page">
+        <a class="brand" href="index.html" aria-label="Daymark home">
+            <span class="brand-mark" aria-hidden="true">d</span>
+            <span>daymark</span>
+        </a>
+
+        <section class="auth-card">
+            <a class="back-link" href="index.html">← Back to home</a>
+
+            <div class="auth-heading">
+                <span class="auth-sparkle" aria-hidden="true">✳</span>
+                <p class="eyebrow">YOUR STUDY SPACE STARTS HERE</p>
+                <h1>Create your account</h1>
+                <p>Make a little room for your goals, deadlines, and progress.</p>
+            </div>
+
+            <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+
+            <form id="signup-form" novalidate>
+                <label for="full-name">Your name</label>
+                <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="e.g. Sam Khan"
+                    maxlength="80" required />
+
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"
+                    maxlength="254" required />
+
+                <label for="password">Password</label>
+                <div class="password-field">
+                    <input id="password" name="password" type="password" autocomplete="new-password"
+                        placeholder="At least 8 characters" minlength="8" required />
+                    <button class="show-password" type="button" data-target="password" aria-label="Show password">
+                        Show
+                    </button>
+                </div>
+
+                <label for="confirm-password">Confirm password</label>
+                <div class="password-field">
+                    <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password"
+                        placeholder="Enter your password again" minlength="8" required />
+                    <button class="show-password" type="button" data-target="confirm-password"
+                        aria-label="Show confirm password">
+                        Show
+                    </button>
+                </div>
+
+                <button class="submit-button" type="submit">
+                    Create my account <span aria-hidden="true">↗</span>
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account? <a href="login.html">Log in</a>
+            </p>
+
+            <div id="google-auth" class="google-auth" hidden>
+                <div class="auth-divider"><span>or</span></div>
+                <div id="google-signin-button"></div>
+            </div>
+
+            <p class="privacy-note">
+                Your password is securely hashed by our backend. Google sign-in never shares your Google password
+                with Daymark.
+            </p>
+        </section>
+
+        <footer class="auth-footer">
+            Made for the work you want to do.
+        </footer>
+    </main>
+</body>
+
+</html>

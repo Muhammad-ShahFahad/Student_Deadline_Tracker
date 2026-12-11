@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses — Daymark</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="courses.css" />
+    <script src="config.js" defer></script>
+    <script src="profile-menu.js" defer></script>
+    <script src="courses.js" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="app.html" aria-label="Daymark dashboard">
+                <span class="brand-mark">d</span>
+                <span>daymark</span>
+            </a>
+
+            <p class="sidebar-label">YOUR SPACE</p>
+
+            <a class="nav-item" href="app.html">
+                <span aria-hidden="true">▦</span>
+                Dashboard
+            </a>
+
+            <a class="nav-item active" href="courses.html" aria-current="page">
+                <span aria-hidden="true">◫</span>
+                Courses
+            </a>
+
+            <a class="nav-item" href="performance.html">
+                <span aria-hidden="true">↗</span>
+                Performance
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    Small steps add up.<br />
+                    <strong>Keep going.</strong>
+                </div>
+
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    Workspace
+                    <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                    Courses
+                </div>
+
+                <div id="profile-menu" class="profile-menu">
+                    <button id="profile-menu-button" class="avatar profile-menu-button" type="button"
+                        aria-label="Open account menu" aria-controls="profile-dropdown" aria-expanded="false">
+                        <span id="user-initial">·</span>
+                    </button>
+
+                    <div id="profile-dropdown" class="profile-dropdown">
+                        <span id="menu-user-name" class="profile-dropdown-name">Student</span>
+                        <button class="profile-logout" type="button">Log out</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="courses-content">
+                <section class="courses-intro">
+                    <p class="eyebrow">BUILD YOUR COURSE PLAN</p>
+                    <h1>Your courses, <span>all in one place.</span></h1>
+                    <p>
+                        Set up quizzes, midterms, and finals. Add your earned marks as
+                        they come in.
+                    </p>
+                </section>
+
+                <div id="page-message" class="page-message" role="status" aria-live="polite"></div>
+
+                <section class="panel subject-setup-panel">
+                    <div class="subject-panel-heading">
+                        <div>
+                            <p class="eyebrow">NEW COURSE</p>
+                            <h2>Set up a subject</h2>
+                        </div>
+                        <span class="setup-icon" aria-hidden="true">＋</span>
+                    </div>
+
+                    <form id="subject-form" class="subject-form">
+                        <div class="field subject-name-field">
+                            <label for="subject-name">Course name</label>
+                            <input id="subject-name" name="name" type="text" maxlength="120"
+                                placeholder="e.g. Introduction to Biology" required />
+                        </div>
+
+                        <div class="field">
+                            <label for="quiz-count">Number of quizzes</label>
+                            <input id="quiz-count" name="quiz_count" type="number" min="0" max="50" step="1" value="0"
+                                required />
+                        </div>
+
+                        <div id="quiz-marks-fields" class="quiz-marks-fields"></div>
+
+                        <div class="field">
+                            <label for="midterm-max">Midterm total marks</label>
+                            <input id="midterm-max" name="midterm_max_marks" type="number" min="0.01" step="0.01"
+                                placeholder="e.g. 30" required />
+                        </div>
+
+                        <div class="field">
+                            <label for="final-max">Final total marks</label>
+                            <input id="final-max" name="final_max_marks" type="number" min="0.01" step="0.01"
+                                placeholder="e.g. 50" required />
+                        </div>
+
+                        <button class="add-deadline-button subject-submit" type="submit">
+                            Create course <span aria-hidden="true">↗</span>
+                        </button>
+                    </form>
+                </section>
+
+                <section class="subjects-section">
+                    <div class="subjects-heading">
+                        <div>
+                            <p class="eyebrow">YOUR COURSE LIST</p>
+                            <h2>Courses and marks</h2>
+                        </div>
+
+                        <span id="subject-count" class="deadline-count">0 courses</span>
+                    </div>
+
+                    <div id="subjects-list" class="subjects-list" aria-live="polite">
+                        Loading courses…
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <dialog id="delete-subject-dialog" class="delete-dialog" aria-labelledby="delete-subject-title"
+        aria-describedby="delete-subject-description">
+        <div class="delete-dialog-content">
+            <span class="delete-dialog-icon" aria-hidden="true">!</span>
+            <p class="eyebrow">REMOVE COURSE</p>
+
+            <h2 id="delete-subject-title">Remove this course?</h2>
+
+            <p id="delete-subject-description" class="delete-dialog-description">
+                This course and its assessment marks will be deleted.
+            </p>
+
+            <p class="delete-countdown">
+                Choose an option within
+                <strong><span id="subject-delete-countdown">10</span>s</strong>
+            </p>
+
+            <div class="delete-dialog-actions">
+                <button id="cancel-subject-delete" class="cancel-button" type="button">
+                    Cancel
+                </button>
+
+                <button id="confirm-subject-delete" class="confirm-delete-button" type="button">
+                    Remove course
+                </button>
+            </div>
+        </div>
+    </dialog>
+</body>
+
+</html>
