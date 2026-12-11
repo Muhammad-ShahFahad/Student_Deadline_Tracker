@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.auth import router as auth_router
 from app.cache import redis_client
+from app.config import settings
 from app.database import Base, engine
 from app.deadlines import router as deadlines_router
 from app.performance import router as performance_router
@@ -29,8 +30,9 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://127.0.0.1:5500",
-        "http://localhost:5500",
+        origin.strip().rstrip("/")
+        for origin in settings.frontend_origins.split(",")
+        if origin.strip()
     ],
     allow_credentials=False,
     allow_methods=["*"],
