@@ -35,6 +35,15 @@ class GoogleCredentialRequest(BaseModel):
     credential: str = Field(min_length=1, max_length=8192)
 
 
+class EmailVerificationRequest(BaseModel):
+    email: EmailStr
+    code: str = Field(pattern=r"^[0-9]{6}$")
+
+
+class EmailResendRequest(BaseModel):
+    email: EmailStr
+
+
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"

@@ -31,8 +31,8 @@
             <div class="auth-heading">
                 <span class="auth-sparkle" aria-hidden="true">✳</span>
                 <p class="eyebrow">YOUR STUDY SPACE STARTS HERE</p>
-                <h1>Create your account</h1>
-                <p>Make a little room for your goals, deadlines, and progress.</p>
+                <h1 id="auth-title">Create your account</h1>
+                <p id="auth-description">Make a little room for your goals, deadlines, and progress.</p>
             </div>
 
             <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
@@ -43,8 +43,9 @@
                     maxlength="80" required />
 
                 <label for="email">Email address</label>
-                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@gmail.com"
                     maxlength="254" required />
+                <small class="field-hint">Use a Gmail address. We’ll email a verification code.</small>
 
                 <label for="password">Password</label>
                 <div class="password-field">
@@ -67,6 +68,18 @@
 
                 <button class="submit-button" type="submit">
                     Create my account <span aria-hidden="true">↗</span>
+                </button>
+            </form>
+
+            <form id="email-verification-form" class="auth-form" hidden novalidate>
+                <label for="verification-code">Six-digit code</label>
+                <input id="verification-code" name="code" type="text" inputmode="numeric"
+                    autocomplete="one-time-code" placeholder="123456" pattern="[0-9]{6}" maxlength="6" required />
+                <button class="submit-button" type="submit">
+                    Verify email <span aria-hidden="true">↗</span>
+                </button>
+                <button class="secondary-button" id="resend-code-button" type="button">
+                    Resend code
                 </button>
             </form>
 

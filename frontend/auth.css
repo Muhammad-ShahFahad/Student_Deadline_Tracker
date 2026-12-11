@@ -10,6 +10,10 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     min-height: 100vh;
     margin: 0;
@@ -130,6 +134,11 @@ input:focus-visible {
     display: grid;
 }
 
+#signup-form[hidden],
+#email-verification-form[hidden] {
+    display: none;
+}
+
 #signup-form label {
     margin: 0 0 7px;
     color: #5f6373;
@@ -177,13 +186,20 @@ input:focus-visible {
 }
 
 .password-field input {
+    flex: 1 1 auto;
     min-width: 0;
+    width: auto;
     border: 0;
     box-shadow: none !important;
 }
 
 .show-password {
+    display: inline-flex;
     height: 34px;
+    min-width: 44px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
     margin: 0 5px;
     padding: 0 8px;
     border: 0;
@@ -201,9 +217,10 @@ input:focus-visible {
 
 .submit-button {
     display: flex;
+    position: relative;
     height: 45px;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     margin-top: 3px;
     padding: 0 14px;
     border: 0;
@@ -222,8 +239,30 @@ input:focus-visible {
 }
 
 .submit-button span {
+    position: absolute;
+    right: 14px;
     font-size: 16px;
     font-weight: 400;
+}
+
+.secondary-button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--violet-dark);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background: #f4f3ff;
+}
+
+.secondary-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
 }
 
 .auth-switch {
@@ -370,6 +409,13 @@ input:focus-visible {
 
 .auth-form>input::placeholder {
     color: #b1b2be;
+}
+
+.field-hint {
+    margin: -8px 0 15px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.4;
 }
 
 .auth-form>input:focus {

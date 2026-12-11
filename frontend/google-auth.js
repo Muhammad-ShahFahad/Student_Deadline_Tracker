@@ -3,7 +3,7 @@
 const googleAuth = document.querySelector("#google-auth");
 const googleButton = document.querySelector("#google-signin-button");
 const googleMessageBox = document.querySelector("#form-message");
-const API_URL = window.APP_CONFIG.API_BASE_URL;
+const GOOGLE_API_URL = window.APP_CONFIG.API_BASE_URL;
 
 function showGoogleMessage(message, type = "error") {
     googleMessageBox.textContent = message;
@@ -30,7 +30,7 @@ async function handleGoogleCredential(googleResponse) {
     googleAuth.setAttribute("aria-busy", "true");
 
     try {
-        const response = await fetch(`${API_URL}/api/auth/google`, {
+        const response = await fetch(`${GOOGLE_API_URL}/api/auth/google`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ credential: googleResponse.credential }),
@@ -44,7 +44,7 @@ async function handleGoogleCredential(googleResponse) {
 
         sessionStorage.setItem("access_token", result.access_token);
 
-        const profileResponse = await fetch(`${API_URL}/api/auth/me`, {
+        const profileResponse = await fetch(`${GOOGLE_API_URL}/api/auth/me`, {
             headers: { Authorization: `Bearer ${result.access_token}` },
         });
 
@@ -66,7 +66,7 @@ async function handleGoogleCredential(googleResponse) {
 
 async function initializeGoogleSignIn() {
     try {
-        const configResponse = await fetch(`${API_URL}/api/auth/google/config`);
+        const configResponse = await fetch(`${GOOGLE_API_URL}/api/auth/google/config`);
         if (!configResponse.ok) {
             throw new Error("Could not load Google sign-in configuration.");
         }
